@@ -22,7 +22,7 @@ This feature is intended to provide an operational map first. It should help the
 
 - Show all relevant vending-machine locations on one map
 - Help the owner plan which business addresses to visit
-- Make each location easy to distinguish with a small colored circle
+- Make each location clearly distinguishable with a small colored circle
 - Read source location data from a Google Sheet
 - Support business-rule-based color assignment before locations are displayed
 - Preserve a clear product boundary between source data, business interpretation, and visual display so later changes remain manageable
@@ -49,6 +49,7 @@ As the owner, I want to open the tool and immediately see the business locations
 - The owner must be able to visually identify the approximate position of each location on the map.
 - The initial map view must support the owner's need to review all business locations in one place before deciding visit order.
 - The application must be usable on a phone for field workflow.
+- On mobile, the supporting details and issue sections should appear below the map.
 
 ### 2. Location Source Data
 
@@ -83,8 +84,12 @@ As the owner, I want to open the tool and immediately see the business locations
 - The product must support more than one status color.
 - The owner must be able to use color as a quick operational signal rather than relying on raw spreadsheet fields.
 - The meaning of color is service urgency.
-- The exact mapping from urgency states to specific colors is still pending owner confirmation.
-- Filtering by color is in scope for the product direction, even if it is not part of the very first implementation slice.
+- Urgent items must display as red.
+- Non-urgent items must display as blue for the initial release.
+- Service urgency must be derived from `Last Service Date`.
+- The urgency threshold must be configurable, with `more than 60 days since last service` as the current example rule.
+- Filtering by color is optional for the product direction and, if present, should be single-select.
+- Color filtering may be deferred from the first implementation slice.
 
 ### 4. Basic Location Context
 
@@ -93,10 +98,14 @@ As the owner, I want to open the tool and immediately see the business locations
 - On mouseover, a circle should show a tooltip with the business name and address.
 - On click, a circle should open a read-only modal showing the full row data for that location.
 - The modal should be dismissible with either an `OK` button or a close (`x`) control.
+- The read-only modal should overlay the map.
 - The app is read-only for this release and does not require editing actions on a location.
 - If a location cannot be displayed reliably, the system should make that condition visible rather than silently omitting the problem.
-- Rows with missing or bad address/GPS data must be listed in a separate section instead of being displayed on the map.
+- Invalid rows must be listed in a separate section instead of being displayed on the map.
+- Invalid data means any row with a missing required field and any address string that cannot be mapped.
 - Duplicate locations should still be shown on the map and also included in the separate issue list.
+- Duplicate means the same geocoded coordinates are produced by the same address string.
+- Invalid rows and duplicate rows should each have a short one- or two-word issue indicator.
 
 ### 5. Separation of Product Concerns
 
@@ -112,6 +121,7 @@ As the owner, I want to open the tool and immediately see the business locations
 - The product should remain useful even if full route generation is not yet available.
 - Mobile-first field use is an explicit requirement.
 - The popup and issue-list experience should be simple and fast to use during field work.
+- “Easy to use” in this PRD means the owner can identify status from map color, identify a business from tooltip content, and inspect full row data from a single tap or click.
 
 ## Data and Content Assumptions
 
@@ -120,13 +130,16 @@ As the owner, I want to open the tool and immediately see the business locations
 - The spreadsheet fields listed in this document are expected to exist in the Google Sheet.
 - Some rows may be incomplete, inconsistent, or not ready for display.
 - Duplicate business locations may exist and should remain visible rather than being deduplicated away.
+- Address resolution should geocode once and then use cached results for later loads.
+- Data is expected to refresh on page load rather than by live updates.
+- Source changes are expected to be infrequent.
 
 ## Assumptions Made For This PRD
 
 - The initial release is read-only from the owner's perspective.
 - The initial primary workflow is reviewing business locations and service urgency on a map to plan visits, not editing data.
 - Address-based placement is the expected first-version behavior.
-- Color meaning is tied to service urgency, while the exact color mapping remains pending owner confirmation.
+- Color meaning is tied to service urgency, with red for urgent and blue for non-urgent in the initial release.
 - The initial map scope is a single-owner dataset, not shared team collaboration.
 
 ## Success Criteria
@@ -140,14 +153,13 @@ As the owner, I want to open the tool and immediately see the business locations
 
 ## Open Questions
 
-- What exact urgency rule determines each record's status color?
-- What exact color should correspond to each urgency level?
 - Are there any later planned GPS columns beyond the current address-based sheet schema?
-- Should the separate issue list distinguish between missing data, bad data, and duplicates as separate categories?
-- What freshness expectation should the owner have for spreadsheet updates appearing in the app?
+- Will the configurable urgency threshold be owner-managed in the app or only adjusted in configuration outside the UI?
+- If color filtering is included in the first implementation slice, where should the single-select control live?
 
 ## Future Considerations
 
 - Add true driving-route generation as a separate feature after the map and status-display workflow is stable.
 - Add authentication later without changing the core single-owner workflow assumptions of this initial release.
 - Expand from simple map visibility into richer service-planning workflows if the owner proves that need.
+- Nice-to-have items that are not part of the initial work may be deferred without blocking the first release.
