@@ -92,6 +92,30 @@ Open runtime decisions that still block product-code implementation:
 - where the urgency-threshold configuration will live initially
 - where geocode-cache data will be persisted initially
 
+Recommended first-slice choices:
+
+- Google Sheet access:
+  - use the Google Sheets API through a server-only data-access helper
+  - read spreadsheet id from `GOOGLE_SHEETS_SPREADSHEET_ID`
+  - read range from `GOOGLE_SHEETS_RANGE`
+  - keep all Google auth and fetch logic out of `app/` and presentation components
+- Geocoding provider:
+  - use the Google Maps Geocoding API for the first slice
+  - reason: it aligns with the existing `GOOGLE_MAPS_API_KEY`, avoids mixing providers early, and keeps address resolution and map display on one platform
+- Map rendering:
+  - use the Google Maps JavaScript API in a thin client presentation component
+  - reason: the repo already appears to be heading toward Google platform inputs, and this keeps marker rendering separate from application logic while avoiding an extra map vendor
+- Urgency-threshold configuration:
+  - store the initial default in a small server-side config module, with `60` days as the default constant
+  - reason: this keeps the rule explicit and changeable without pushing it into UI code or env management too early
+- Geocode-cache persistence:
+  - use a checked-in local JSON cache file under a data-oriented server path for the first slice, accessed only through a cache helper seam
+  - reason: it is the smallest persisted mechanism that satisfies the PRD’s cache requirement without introducing a database before the project has one
+
+Recommendation status:
+
+- if these recommendations are accepted as implementation assumptions, this step can be marked complete and the next step can start from the current repo state
+
 Current status:
 
 - this step remains open until the runtime choices above are confirmed or explicitly accepted as implementation assumptions
