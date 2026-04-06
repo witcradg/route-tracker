@@ -1,0 +1,157 @@
+# Full SDD workflow
+
+## Configuration
+- **Artifacts Path**: {@artifacts_path} → `.zenflow/tasks/{task_id}`
+
+---
+
+## Agent Instructions
+
+---
+
+## Workflow Steps
+
+### [x] Step: Requirements
+<!-- chat-id: 2cfd3045-7fe1-455d-8eff-4de8dc61afd9 -->
+
+Create a Product Requirements Document (PRD) based on the feature description.
+
+1. Review existing codebase to understand current architecture and patterns
+2. Analyze the feature definition and identify unclear aspects
+3. Ask the user for clarifications on aspects that significantly impact scope or user experience
+4. Make reasonable decisions for minor details based on context and conventions
+5. If user can't clarify, make a decision, state the assumption, and continue
+
+Focus on **what** the feature should do and **why**, not **how** it should be built. Do not include technical implementation details, technology choices, or code-level decisions — those belong in the Technical Specification.
+
+Save the PRD to `{@artifacts_path}/requirements.md`.
+
+### [x] Step: Technical Specification
+
+Create a technical specification based on the PRD in `{@artifacts_path}/requirements.md`.
+
+1. Review existing codebase architecture and identify reusable components
+2. Define the implementation approach
+
+Do not include implementation steps, phases, or task breakdowns — those belong in the Planning step.
+
+Save to `{@artifacts_path}/spec.md` with:
+- Technical context (language, dependencies)
+- Implementation approach referencing existing code patterns
+- Source code structure changes
+- Data model / API / interface changes
+- Verification approach using project lint/test commands
+
+### [x] Step: Planning
+
+Create a detailed implementation plan based on `{@artifacts_path}/spec.md`.
+
+1. Break down the work into concrete tasks
+2. Each task should reference relevant contracts and include verification steps
+3. Replace the Implementation step below with the planned tasks
+
+Rule of thumb for step size: each step should represent a coherent unit of work (e.g., implement a component, add an API endpoint). Avoid steps that are too granular (single function) or too broad (entire feature).
+
+Important: unit tests must be part of each implementation task, not separate tasks. Each task should implement the code and its tests together, if relevant.
+
+If the feature is trivial and doesn't warrant full specification, update this workflow to remove unnecessary steps and explain the reasoning to the user.
+
+Save to `{@artifacts_path}/plan.md`.
+
+### [ ] Step: Confirm runtime inputs and integration choices
+
+Implementation decisions required before product code changes:
+
+- Google Sheet source must be loaded through a server-side data-access seam rather than directly in UI code
+- geocoding must be provided through an integration boundary rather than embedded in application logic
+- map rendering must remain a presentation-edge concern
+- the urgency threshold needs an initial configurable home, with a default of 60 days
+- geocode caching needs an initial persisted mechanism that does not couple application logic to the provider
+
+Current execution-readiness constraints:
+
+- the repo scaffold and validation commands are present
+- the feature still requires concrete runtime input choices for sheet access and geocoding
+- `.gitignore` must remain suitable before any dependency or generated-artifact workflow is introduced
+
+Verification:
+
+- document the chosen runtime/config inputs when implementation starts
+- confirm the chosen approach still respects the boundaries between data access, integrations, application logic, and presentation
+
+### [ ] Step: Build the driving-route data pipeline
+
+- Extend `application/driving-routes/contract.ts` or adjacent typed modules to model:
+  - raw Google Sheet rows
+  - normalized driving-route records
+  - geocoded location results
+  - issue entries for invalid and duplicate rows
+  - presentation view models for map points and read-only detail display
+- Add server-side source-loading helpers under `lib/` that read the initial Google Sheet source into raw row objects
+- Add parsing and normalization helpers that convert source rows into typed application records without pushing source-shape logic into UI code
+- Add application logic for:
+  - missing-required-field detection
+  - unmappable-address handling
+  - duplicate-coordinate detection
+  - urgency-status derivation from `Last Service Date`
+- Add geocode-cache access helpers and a geocoding integration seam so application logic depends on normalized results rather than provider-specific responses
+
+Verification:
+
+- run `npm run lint`
+- run `npm run build`
+- verify by inspection that UI files do not parse source rows, geocode addresses, or compute urgency
+- verify invalid and duplicate outcomes are represented in typed outputs before presentation wiring begins
+
+### [ ] Step: Implement the map presentation layer
+
+- Replace or extend the scaffolded home page with the driving-route map workflow
+- Add presentation components under `components/` for:
+  - the map shell
+  - colored location circles
+  - tooltip content
+  - read-only modal content
+  - invalid-row and duplicate-row issue sections
+- Ensure the mobile layout places supporting details and issue sections below the map
+- Keep the page read-only and focused on the owner’s operational workflow
+
+Verification:
+
+- run `npm run lint`
+- run `npm run build`
+- manually verify the page renders a map-oriented layout with tooltip, modal, and issue sections
+- manually verify the mobile layout stacks support content below the map
+
+### [ ] Step: Wire data to the UI and handle edge cases
+
+- Connect the server-side data pipeline to the page so mapped locations and issue entries flow from application logic into presentation components
+- Ensure urgent locations render red and non-urgent locations render blue according to the configured threshold
+- Ensure invalid rows do not render as map points and instead appear in the issue section
+- Ensure duplicate rows remain visible on the map and also appear in the issue section with a short issue label
+- Ensure tooltip and modal content use normalized and prepared record data rather than re-parsing raw sheet fields in UI components
+
+Verification:
+
+- run `npm run lint`
+- run `npm run build`
+- manually verify:
+  - urgent vs non-urgent color output
+  - invalid rows excluded from the map
+  - duplicate rows shown both on the map and in the issue section
+  - tooltip content shows business name and address
+  - modal content shows the full read-only row
+
+### [ ] Step: Final verification and capture
+
+- Run the repo validation commands once the integrated feature is in place
+- Review the implementation against `.zenflow/tasks/new-task-86ca/spec.md` and `docs/project/BOUNDARIES.md`
+- Update this `plan.md` with completion status and concise verification notes for each implementation step
+- If implementation introduces stable repo-specific conventions not already documented, update the appropriate `docs/project/*` file in the same change set
+
+Verification:
+
+- run `npm run format:check`
+- run `npm run lint`
+- run `npm run build`
+- perform a boundary check against `docs/project/BOUNDARIES.md`
+- record what was verified and how it was verified before closing the task
