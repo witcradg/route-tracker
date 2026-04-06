@@ -242,7 +242,11 @@ h1 {
   padding: 2rem;
   background:
     radial-gradient(circle at top, rgba(15, 118, 110, 0.2), transparent 32%),
-    linear-gradient(180deg, rgba(251, 248, 241, 0.94), rgba(235, 229, 216, 0.92));
+    linear-gradient(
+      180deg,
+      rgba(251, 248, 241, 0.94),
+      rgba(235, 229, 216, 0.92)
+    );
   text-align: center;
 }
 

@@ -144,7 +144,7 @@ export type DrivingRouteMapViewModel = {
 
 export interface DrivingRouteGeocoder {
   geocodeAddress(
-    address: NormalizedDrivingRouteAddress,
+    address: NormalizedDrivingRouteAddress
   ): Promise<GeocodedLocationResult>;
 }
 

@@ -24,17 +24,20 @@ export function DrivingRouteDashboard({
   sourceLabel = "Preview data",
   statusMessage = null,
 }: DrivingRouteDashboardProps) {
-  const [hoveredLocationId, setHoveredLocationId] = useState<string | null>(null);
+  const [hoveredLocationId, setHoveredLocationId] = useState<string | null>(
+    null
+  );
   const [selectedLocationId, setSelectedLocationId] = useState<string | null>(
-    null,
+    null
   );
 
   const hoveredLocation =
     viewModel.locations.find((location) => location.id === hoveredLocationId) ??
     null;
   const selectedLocation =
-    viewModel.locations.find((location) => location.id === selectedLocationId) ??
-    null;
+    viewModel.locations.find(
+      (location) => location.id === selectedLocationId
+    ) ?? null;
 
   return (
     <main className="route-page">
@@ -45,8 +48,8 @@ export function DrivingRouteDashboard({
             <span className="route-source-pill">{sourceLabel}</span>
             <h1>Driving-route map</h1>
             <p className="body route-lead">
-              Review service urgency, inspect store details, and prepare the next
-              field run from one read-only map workspace.
+              Review service urgency, inspect store details, and prepare the
+              next field run from one read-only map workspace.
             </p>
             {statusMessage ? (
               <p className="route-status-banner" role="status">

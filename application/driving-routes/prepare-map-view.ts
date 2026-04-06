@@ -68,7 +68,7 @@ export async function prepareDrivingRouteMapView({
           addressText: address.addressText,
           code: "unmappable-address",
           message: `Address could not be mapped for row ${row.rowNumber}.`,
-        }),
+        })
       );
       continue;
     }
@@ -76,7 +76,7 @@ export async function prepareDrivingRouteMapView({
     const urgencyStatus = deriveUrgencyStatus(
       normalizedRecord.lastServiceDate,
       urgencyThresholdDays,
-      today,
+      today
     );
 
     resolvedLocations.push({
@@ -110,7 +110,7 @@ export async function prepareDrivingRouteMapView({
           code: "duplicate-location",
           message: `Duplicate geocoded location detected for row ${location.rowNumber}.`,
           duplicateGroupKey,
-        }),
+        })
       );
     }
 
@@ -138,7 +138,7 @@ export async function prepareDrivingRouteMapView({
 }
 
 export function normalizeDrivingRouteRow(
-  row: DrivingRouteSourceRow,
+  row: DrivingRouteSourceRow
 ): NormalizedDrivingRouteRecord {
   const locationName = normalizeText(row.locationName) ?? "";
   const city = normalizeText(row.city) ?? "";
@@ -176,7 +176,7 @@ export function normalizeDrivingRouteRow(
 }
 
 export function buildNormalizedAddress(
-  record: NormalizedDrivingRouteRecord,
+  record: NormalizedDrivingRouteRecord
 ): NormalizedDrivingRouteAddress {
   return {
     streetAddress: record.address,
@@ -188,7 +188,7 @@ export function buildNormalizedAddress(
 }
 
 function validateRequiredFields(
-  record: NormalizedDrivingRouteRecord,
+  record: NormalizedDrivingRouteRecord
 ): DrivingRouteIssue[] {
   return REQUIRED_FIELDS.flatMap(({ key, label }) => {
     const value = record[key];
@@ -213,7 +213,7 @@ function validateRequiredFields(
 async function loadGeocodeResult(
   address: NormalizedDrivingRouteAddress,
   geocoder: DrivingRouteGeocoder,
-  geocodeCache: DrivingRouteGeocodeCache,
+  geocodeCache: DrivingRouteGeocodeCache
 ) {
   const cachedResult = await geocodeCache.get(address.addressKey);
   if (cachedResult) {
@@ -243,7 +243,7 @@ function findDuplicateKeys(locations: DrivingRouteMapLocation[]): Set<string> {
   return new Set(
     Array.from(counts.entries())
       .filter(([, count]) => count > 1)
-      .map(([key]) => key),
+      .map(([key]) => key)
   );
 }
 
@@ -258,7 +258,7 @@ function buildDuplicateGroupKey(location: DrivingRouteMapLocation) {
 function deriveUrgencyStatus(
   lastServiceDate: string | null,
   urgencyThresholdDays: number,
-  today: Date,
+  today: Date
 ): DrivingRouteUrgencyStatus {
   if (!lastServiceDate) {
     return "urgent";
@@ -270,14 +270,14 @@ function deriveUrgencyStatus(
   }
 
   const diffInDays = Math.floor(
-    (today.getTime() - lastService.getTime()) / MS_PER_DAY,
+    (today.getTime() - lastService.getTime()) / MS_PER_DAY
   );
 
   return diffInDays > urgencyThresholdDays ? "urgent" : "normal";
 }
 
 function deriveMarkerColor(
-  urgencyStatus: DrivingRouteUrgencyStatus,
+  urgencyStatus: DrivingRouteUrgencyStatus
 ): DrivingRouteMarkerColor {
   return urgencyStatus === "urgent" ? "red" : "blue";
 }
@@ -384,7 +384,7 @@ function parseCurrencyNumber(value: string | null): number | null {
   }
 
   const parsedValue = Number.parseFloat(
-    normalizedValue.replace(/[^0-9.-]/g, ""),
+    normalizedValue.replace(/[^0-9.-]/g, "")
   );
 
   return Number.isNaN(parsedValue) ? null : parsedValue;
@@ -428,7 +428,7 @@ function parseList(value: string | null): string[] {
 function createAddressKey(
   address: string,
   city: string,
-  stateCode: string,
+  stateCode: string
 ): string {
   return `${address}|${city}|${stateCode}`.toLowerCase();
 }

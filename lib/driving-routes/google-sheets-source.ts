@@ -7,7 +7,10 @@ type GoogleSheetsValuesResponse = {
   values?: string[][];
 };
 
-const SHEET_FIELD_MAP: Record<string, keyof Omit<DrivingRouteSourceRow, "rowNumber" | "rawValues">> = {
+const SHEET_FIELD_MAP: Record<
+  string,
+  keyof Omit<DrivingRouteSourceRow, "rowNumber" | "rawValues">
+> = {
   "Location Name": "locationName",
   City: "city",
   Address: "address",
@@ -27,26 +30,28 @@ const SHEET_FIELD_MAP: Record<string, keyof Omit<DrivingRouteSourceRow, "rowNumb
   Notes: "notes",
 };
 
-export async function loadDrivingRouteSourceRows(): Promise<DrivingRouteSourceRow[]> {
+export async function loadDrivingRouteSourceRows(): Promise<
+  DrivingRouteSourceRow[]
+> {
   const { googleApiKey, spreadsheetId, spreadsheetRange } =
     getDrivingRouteRuntimeConfig();
 
   const response = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
-      spreadsheetId,
+      spreadsheetId
     )}/values/${encodeURIComponent(spreadsheetRange)}?key=${encodeURIComponent(
-      googleApiKey,
+      googleApiKey
     )}`,
     {
       next: {
         revalidate: 0,
       },
-    },
+    }
   );
 
   if (!response.ok) {
     throw new Error(
-      `Failed to load spreadsheet rows: ${response.status} ${response.statusText}`,
+      `Failed to load spreadsheet rows: ${response.status} ${response.statusText}`
     );
   }
 
@@ -58,14 +63,14 @@ export async function loadDrivingRouteSourceRows(): Promise<DrivingRouteSourceRo
   }
 
   return valueRows.map((valueRow, index) =>
-    mapSheetRowToSourceRow(headerRow, valueRow, index + 2),
+    mapSheetRowToSourceRow(headerRow, valueRow, index + 2)
   );
 }
 
 function mapSheetRowToSourceRow(
   headers: string[],
   values: string[],
-  rowNumber: number,
+  rowNumber: number
 ): DrivingRouteSourceRow {
   const baseRow: DrivingRouteSourceRow = {
     rowNumber,

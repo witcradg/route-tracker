@@ -124,7 +124,10 @@ function createPreviewLocation({
     address,
     addressKey: `${address}|${city}|${stateCode}`.toLowerCase(),
     stateCode,
-    lastServiceDate: urgencyStatus === "urgent" ? "2025-01-10T00:00:00.000Z" : "2025-03-20T00:00:00.000Z",
+    lastServiceDate:
+      urgencyStatus === "urgent"
+        ? "2025-01-10T00:00:00.000Z"
+        : "2025-03-20T00:00:00.000Z",
     rating: null,
     quarterlyCoinTotals: {
       q1: null,
@@ -172,7 +175,8 @@ function createPreviewLocation({
       City: city,
       Address: address,
       State: stateCode,
-      "Last Service Date": urgencyStatus === "urgent" ? "1/10/2025" : "3/20/2025",
+      "Last Service Date":
+        urgencyStatus === "urgent" ? "1/10/2025" : "3/20/2025",
       Notes: duplicate ? "Duplicate preview item" : "Preview item",
     },
   };

@@ -10,7 +10,9 @@ export function LocationTooltipContent({
   return (
     <div className="route-tooltip-card">
       <p className="route-tooltip-label">
-        {location.urgencyStatus === "urgent" ? "Urgent location" : "Normal location"}
+        {location.urgencyStatus === "urgent"
+          ? "Urgent location"
+          : "Normal location"}
       </p>
       <h3>{location.businessName}</h3>
       <p>{location.addressSummary}</p>

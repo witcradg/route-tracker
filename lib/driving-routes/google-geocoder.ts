@@ -30,16 +30,16 @@ export function createGoogleDrivingRouteGeocoder(): DrivingRouteGeocoder {
 }
 
 async function geocodeWithGoogleMaps(
-  address: NormalizedDrivingRouteAddress,
+  address: NormalizedDrivingRouteAddress
 ): Promise<GeocodedLocationResult> {
   const { googleApiKey } = getDrivingRouteRuntimeConfig();
   const response = await fetch(
     `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(
-      address.addressText,
+      address.addressText
     )}&key=${encodeURIComponent(googleApiKey)}`,
     {
       cache: "no-store",
-    },
+    }
   );
 
   if (!response.ok) {
@@ -77,7 +77,7 @@ function createGeocodeResult(
   address: NormalizedDrivingRouteAddress,
   overrides: Partial<GeocodedLocationResult> & {
     status: GeocodedLocationResult["status"];
-  },
+  }
 ): GeocodedLocationResult {
   return {
     addressKey: address.addressKey,

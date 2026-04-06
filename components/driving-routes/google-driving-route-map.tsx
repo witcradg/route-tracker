@@ -16,7 +16,7 @@ type GoogleDrivingRouteMapProps = {
 type GoogleMapsLike = {
   Map: new (
     element: HTMLElement,
-    options: Record<string, unknown>,
+    options: Record<string, unknown>
   ) => GoogleMapInstance;
   Marker: new (options: Record<string, unknown>) => GoogleMarkerInstance;
   LatLngBounds: new () => {
@@ -28,7 +28,9 @@ type GoogleMapsLike = {
 };
 
 type GoogleMapInstance = {
-  fitBounds: (bounds: { extend: (value: { lat: number; lng: number }) => void }) => void;
+  fitBounds: (bounds: {
+    extend: (value: { lat: number; lng: number }) => void;
+  }) => void;
   setCenter: (position: { lat: number; lng: number }) => void;
   setZoom: (zoom: number) => void;
 };
@@ -123,12 +125,21 @@ export function GoogleDrivingRouteMap({
     return (
       <div className="route-map-empty-state">
         <p className="route-map-empty-eyebrow">No locations yet</p>
-        <p>The presentation shell is ready. Live locations will appear here once the data wiring step is complete.</p>
+        <p>
+          The presentation shell is ready. Live locations will appear here once
+          the data wiring step is complete.
+        </p>
       </div>
     );
   }
 
-  return <div ref={mapRef} className="route-google-map" aria-label="Driving-route map" />;
+  return (
+    <div
+      ref={mapRef}
+      className="route-google-map"
+      aria-label="Driving-route map"
+    />
+  );
 }
 
 function syncMarkers({
@@ -190,8 +201,9 @@ function syncMarkers({
         maps,
         color: location.markerColor,
         emphasized:
-          location.id === hoveredLocationId || location.id === selectedLocationId,
-      }),
+          location.id === hoveredLocationId ||
+          location.id === selectedLocationId,
+      })
     );
   }
 
@@ -237,21 +249,24 @@ function loadGoogleMapsScript(apiKey: string): Promise<GoogleMapsLike> {
     return googleWindow.__drivingRouteGoogleMapsPromise;
   }
 
-  googleWindow.__drivingRouteGoogleMapsPromise = new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}`;
-    script.async = true;
-    script.onload = () => {
-      if (googleWindow.google?.maps) {
-        resolve(googleWindow.google.maps);
-        return;
-      }
+  googleWindow.__drivingRouteGoogleMapsPromise = new Promise(
+    (resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}`;
+      script.async = true;
+      script.onload = () => {
+        if (googleWindow.google?.maps) {
+          resolve(googleWindow.google.maps);
+          return;
+        }
 
-      reject(new Error("Google Maps failed to initialize."));
-    };
-    script.onerror = () => reject(new Error("Google Maps script failed to load."));
-    document.head.append(script);
-  });
+        reject(new Error("Google Maps failed to initialize."));
+      };
+      script.onerror = () =>
+        reject(new Error("Google Maps script failed to load."));
+      document.head.append(script);
+    }
+  );
 
   return googleWindow.__drivingRouteGoogleMapsPromise;
 }

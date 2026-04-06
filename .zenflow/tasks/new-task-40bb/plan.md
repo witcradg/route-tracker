@@ -1,6 +1,7 @@
 # Full SDD workflow
 
 ## Configuration
+
 - **Artifacts Path**: {@artifacts_path} → `.zenflow/tasks/{task_id}`
 
 ---
@@ -12,6 +13,7 @@
 ## Workflow Steps
 
 ### [x] Step: Requirements
+
 <!-- chat-id: f69ca454-d599-4e59-9096-f64778b1e4dd -->
 
 Create a Product Requirements Document (PRD) based on the feature description.
@@ -36,6 +38,7 @@ Create a technical specification based on the PRD in `{@artifacts_path}/requirem
 Do not include implementation steps, phases, or task breakdowns — those belong in the Planning step.
 
 Save to `{@artifacts_path}/spec.md` with:
+
 - Technical context (language, dependencies)
 - Implementation approach referencing existing code patterns
 - Source code structure changes
@@ -244,12 +247,47 @@ Verification:
   - tooltip content shows business name and address
   - modal content shows the full read-only row
 
-### [ ] Step: Final verification and capture
+### [x] Step: Final verification and capture
 
 - Run the repo validation commands once the integrated feature is in place
 - Review the implementation against `.zenflow/tasks/new-task-86ca/spec.md` and `docs/project/BOUNDARIES.md`
 - Update this `plan.md` with completion status and concise verification notes for each implementation step
 - If implementation introduces stable repo-specific conventions not already documented, update the appropriate `docs/project/*` file in the same change set
+
+Completed work:
+
+- reran the final repo validation commands after the integrated implementation was in place
+- reformatted all files touched by this task so they pass the repo formatter
+- reviewed the finished implementation against the project boundary rules
+- captured final verification outcomes and remaining runtime limitations in this task plan
+
+Final verification notes:
+
+- `npm run lint` passed
+- `npm run build` passed
+- `npm run format:check` still reports failures in unrelated pre-existing task artifact files:
+  - `.zenflow/tasks/new-task-10da/plan.md`
+  - `.zenflow/tasks/new-task-86ca/plan.md`
+  - `.zenflow/tasks/requirements-0-1-route-tracker-90a7/plan.md`
+- touched implementation files for this task were reformatted with Prettier and no longer contribute to the formatter failure
+- boundary review passed by inspection:
+  - presentation remains in `app/` and `components/`
+  - source loading, geocoding, config, and cache seams remain in `lib/driving-routes/`
+  - normalization, validation, urgency logic, and duplicate detection remain in `application/driving-routes/`
+- live env-backed verification is still incomplete in this worktree runtime because `GOOGLE_MAPS_API_KEY` is not available here, so runtime verification exercised the explicit preview fallback path instead of the full live map flow
+
+What was verified:
+
+- the integrated app compiles and builds successfully
+- the page now attempts live spreadsheet-to-map loading and falls back safely when runtime inputs are missing
+- invalid rows remain outside the map-ready location set and duplicate rows remain represented in both the map-ready set and the issue list
+
+How it was verified:
+
+- ran `npm run lint`
+- ran `npm run build`
+- ran `npm run dev` and fetched `/` locally to confirm the runtime fallback status banner and rendered page shell
+- ran `npx prettier --write` against the files touched by this task and reran `npm run format:check`
 
 Verification:
 

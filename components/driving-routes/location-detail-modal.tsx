@@ -37,12 +37,14 @@ export function LocationDetailModal({
         <p className="route-modal-address">{location.addressSummary}</p>
 
         <dl className="route-modal-grid">
-          {Object.entries(location.detailRecord.fullRowData).map(([label, value]) => (
-            <div key={label} className="route-modal-row">
-              <dt>{label}</dt>
-              <dd>{value || "—"}</dd>
-            </div>
-          ))}
+          {Object.entries(location.detailRecord.fullRowData).map(
+            ([label, value]) => (
+              <div key={label} className="route-modal-row">
+                <dt>{label}</dt>
+                <dd>{value || "—"}</dd>
+              </div>
+            )
+          )}
         </dl>
 
         <div className="route-modal-actions">
