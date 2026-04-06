@@ -58,7 +58,7 @@ If the feature is trivial and doesn't warrant full specification, update this wo
 
 Save to `{@artifacts_path}/plan.md`.
 
-### [ ] Step: Confirm runtime inputs and integration choices
+### [x] Step: Confirm runtime inputs and integration choices
 
 Implementation decisions required before product code changes:
 
@@ -120,12 +120,17 @@ Current status:
 
 - this step remains open until the runtime choices above are confirmed or explicitly accepted as implementation assumptions
 
+Verification notes:
+
+- accepted first-slice assumptions: Google Sheets API source loading, Google geocoding, Google Maps presentation, server-side urgency config, swappable server-side cache seam
+- confirmed the repo can proceed with implementation once local dependencies are installed in the worktree
+
 Verification:
 
 - document the chosen runtime/config inputs when implementation starts
 - confirm the chosen approach still respects the boundaries between data access, integrations, application logic, and presentation
 
-### [ ] Step: Build the driving-route data pipeline
+### [x] Step: Build the driving-route data pipeline
 
 - Extend `application/driving-routes/contract.ts` or adjacent typed modules to model:
   - raw Google Sheet rows
@@ -141,6 +146,22 @@ Verification:
   - duplicate-coordinate detection
   - urgency-status derivation from `Last Service Date`
 - Add geocode-cache access helpers and a geocoding integration seam so application logic depends on normalized results rather than provider-specific responses
+
+Completed work:
+
+- expanded `application/driving-routes/contract.ts` with source-row, normalized-record, geocode-result, issue, urgency, and map-view-model types
+- added `application/driving-routes/prepare-map-view.ts` for normalization, required-field validation, urgency derivation, unmappable handling, duplicate detection, and view-model assembly
+- added `lib/driving-routes/google-sheets-source.ts` as the server-side sheet loader
+- added `lib/driving-routes/google-geocoder.ts` as the geocoding integration adapter
+- added `lib/driving-routes/geocode-cache.ts` as the swappable server-side cache seam
+- added `lib/driving-routes/config.ts` and `lib/driving-routes/load-driving-route-map-view.ts` to keep runtime config and orchestration out of UI files
+
+Verification notes:
+
+- `npm run lint` passed after installing local dependencies
+- `npm run build` passed after switching the repo to a supported `next.config.mjs`
+- verified by inspection that the current `app/` files still do not parse source rows, geocode addresses, or compute urgency
+- verified the pipeline exposes typed outputs for mappable locations plus invalid and duplicate issues before presentation wiring
 
 Verification:
 
