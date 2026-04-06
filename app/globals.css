@@ -94,6 +94,31 @@ h1 {
   max-width: 44rem;
 }
 
+.route-source-pill {
+  display: inline-flex;
+  margin-bottom: 0.85rem;
+  border: 1px solid rgba(31, 41, 51, 0.1);
+  border-radius: 999px;
+  background: rgba(252, 250, 246, 0.82);
+  padding: 0.3rem 0.75rem;
+  color: var(--accent);
+  font-family: "Courier New", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.route-status-banner {
+  margin-top: 0.9rem;
+  max-width: 44rem;
+  border-left: 4px solid #c2410c;
+  border-radius: 0.75rem;
+  background: rgba(255, 247, 237, 0.88);
+  padding: 0.85rem 1rem;
+  color: #7c2d12;
+}
+
 .route-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

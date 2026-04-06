@@ -14,11 +14,15 @@ import { LocationTooltipContent } from "@/components/driving-routes/location-too
 type DrivingRouteDashboardProps = {
   apiKey?: string;
   viewModel: DrivingRouteMapViewModel;
+  sourceLabel?: string;
+  statusMessage?: string | null;
 };
 
 export function DrivingRouteDashboard({
   apiKey,
   viewModel,
+  sourceLabel = "Preview data",
+  statusMessage = null,
 }: DrivingRouteDashboardProps) {
   const [hoveredLocationId, setHoveredLocationId] = useState<string | null>(null);
   const [selectedLocationId, setSelectedLocationId] = useState<string | null>(
@@ -38,11 +42,17 @@ export function DrivingRouteDashboard({
         <p className="eyebrow">Internal Tool</p>
         <div className="route-hero-copy">
           <div>
+            <span className="route-source-pill">{sourceLabel}</span>
             <h1>Driving-route map</h1>
             <p className="body route-lead">
               Review service urgency, inspect store details, and prepare the next
               field run from one read-only map workspace.
             </p>
+            {statusMessage ? (
+              <p className="route-status-banner" role="status">
+                {statusMessage}
+              </p>
+            ) : null}
           </div>
           <dl className="route-metrics">
             <div>

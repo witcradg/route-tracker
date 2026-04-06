@@ -208,13 +208,30 @@ Verification:
 - manually verify the page renders a map-oriented layout with tooltip, modal, and issue sections
 - manually verify the mobile layout stacks support content below the map
 
-### [ ] Step: Wire data to the UI and handle edge cases
+### [x] Step: Wire data to the UI and handle edge cases
 
 - Connect the server-side data pipeline to the page so mapped locations and issue entries flow from application logic into presentation components
 - Ensure urgent locations render red and non-urgent locations render blue according to the configured threshold
 - Ensure invalid rows do not render as map points and instead appear in the issue section
 - Ensure duplicate rows remain visible on the map and also appear in the issue section with a short issue label
 - Ensure tooltip and modal content use normalized and prepared record data rather than re-parsing raw sheet fields in UI components
+
+Completed work:
+
+- replaced the preview-only page wiring with a server-side attempt to load `loadDrivingRouteMapView()`
+- kept a preview-data fallback so the UI still renders when runtime variables or provider calls are unavailable
+- made the page dynamic so the live spreadsheet-to-map flow resolves at request time rather than at build time
+- added visible source-state UI showing whether the page is rendering live sheet data or preview fallback data
+- preserved prepared data boundaries by continuing to pass fully assembled view-model objects into presentation components
+- kept invalid rows in the issue section only and duplicate rows in both the issue section and map-ready location set
+
+Verification notes:
+
+- `npm run lint` passed
+- `npm run build` passed
+- ran `npm run dev` and fetched `/` locally to confirm the runtime fallback path renders preview data plus an explicit status banner when required env vars are unavailable in this worktree
+- verified the page remains server-rendered on demand and no UI component re-parses raw sheet fields
+- confirmed tooltip/modal/issue sections still consume normalized prepared records rather than source-row parsing logic
 
 Verification:
 
