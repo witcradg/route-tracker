@@ -74,6 +74,28 @@ Current execution-readiness constraints:
 - the feature still requires concrete runtime input choices for sheet access and geocoding
 - `.gitignore` must remain suitable before any dependency or generated-artifact workflow is introduced
 
+Checkpoint findings from the current repo state:
+
+- Google Sheet is the intended source shape and a concrete sheet URL is referenced in `docs/spreadsheet-source`
+- no checked-in server-side sheet access helper or auth configuration exists yet
+- no checked-in geocoding provider, map library, or cache implementation exists yet
+- `package.json` only includes the base Next.js/React stack; no mapping or Google API packages are installed
+- the existing app is still the minimal scaffold and does not yet include `components/` or `lib/` modules for this workflow
+
+Open runtime decisions that still block product-code implementation:
+
+- which Google Sheet access path will be used for the first slice:
+  - Google Sheets API with service-account credentials
+  - exported file ingestion from a manually managed source
+- which geocoding provider will be used for address-to-coordinate resolution
+- which map rendering library/provider will be used in the Next.js UI
+- where the urgency-threshold configuration will live initially
+- where geocode-cache data will be persisted initially
+
+Current status:
+
+- this step remains open until the runtime choices above are confirmed or explicitly accepted as implementation assumptions
+
 Verification:
 
 - document the chosen runtime/config inputs when implementation starts
