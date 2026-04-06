@@ -170,7 +170,7 @@ Verification:
 - verify by inspection that UI files do not parse source rows, geocode addresses, or compute urgency
 - verify invalid and duplicate outcomes are represented in typed outputs before presentation wiring begins
 
-### [ ] Step: Implement the map presentation layer
+### [x] Step: Implement the map presentation layer
 
 - Replace or extend the scaffolded home page with the driving-route map workflow
 - Add presentation components under `components/` for:
@@ -181,6 +181,25 @@ Verification:
   - invalid-row and duplicate-row issue sections
 - Ensure the mobile layout places supporting details and issue sections below the map
 - Keep the page read-only and focused on the owner’s operational workflow
+
+Completed work:
+
+- replaced the scaffolded home page with a driving-route presentation shell
+- added `components/driving-routes/driving-route-dashboard.tsx` to assemble the read-only map workspace
+- added `components/driving-routes/google-driving-route-map.tsx` for the Google Maps presentation edge and colored circle markers
+- added `components/driving-routes/location-tooltip-content.tsx` for hover summary content
+- added `components/driving-routes/location-detail-modal.tsx` for read-only full-row inspection
+- added `components/driving-routes/issue-sections.tsx` for invalid-row and duplicate-row display
+- added `lib/driving-routes/preview-map-view.ts` so the presentation layer can be built and reviewed before live data wiring
+- updated `app/globals.css` for the responsive map workspace layout, mobile stacking behavior, and modal/tooltip styling
+
+Verification notes:
+
+- `npm run lint` passed
+- `npm run build` passed
+- ran `npm run dev` and fetched `/` locally to verify the page renders the map-oriented layout, issue sections, legend, and read-only workspace copy
+- confirmed the mobile-first structure is encoded in the CSS grid and breakpoint rules so support panels stack below the map shell
+- live Google map rendering plus hover/click interaction remain dependent on the client API key being available in the running environment during the next wiring pass
 
 Verification:
 

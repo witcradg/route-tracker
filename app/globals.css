@@ -65,3 +65,368 @@ h1 {
   font-size: 1.05rem;
   line-height: 1.6;
 }
+
+.route-page {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.route-hero {
+  margin: 0 auto 1.5rem;
+  width: min(100%, 88rem);
+  border: 1px solid var(--border);
+  border-radius: 1.75rem;
+  background:
+    linear-gradient(135deg, rgba(15, 118, 110, 0.18), rgba(194, 65, 12, 0.08)),
+    rgba(255, 255, 255, 0.72);
+  padding: 1.75rem;
+  box-shadow: 0 20px 60px rgba(31, 41, 51, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.route-hero-copy {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.route-lead {
+  max-width: 44rem;
+}
+
+.route-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.route-metrics div {
+  border: 1px solid rgba(31, 41, 51, 0.08);
+  border-radius: 1.15rem;
+  background: rgba(252, 250, 246, 0.82);
+  padding: 1rem;
+}
+
+.route-metrics dt {
+  color: #5b6470;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.route-metrics dd {
+  margin: 0.35rem 0 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.route-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(20rem, 0.95fr);
+  gap: 1.25rem;
+  margin: 0 auto;
+  width: min(100%, 88rem);
+}
+
+.route-map-panel,
+.route-support-card {
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 18px 48px rgba(31, 41, 51, 0.07);
+  backdrop-filter: blur(10px);
+}
+
+.route-map-panel {
+  padding: 1rem;
+}
+
+.route-panel-header,
+.route-issue-header {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.route-panel-header h2,
+.route-support-card h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.route-panel-header p,
+.route-issue-header p,
+.route-selected-summary p,
+.route-map-empty-state p,
+.route-tooltip-card p,
+.route-issue-list p,
+.route-muted {
+  margin: 0.35rem 0 0;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.route-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  color: #334155;
+  font-size: 0.92rem;
+}
+
+.route-legend span {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.route-legend-dot {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 999px;
+  border: 2px solid #fffaf0;
+}
+
+.route-legend-dot-urgent {
+  background: #c2410c;
+}
+
+.route-legend-dot-normal {
+  background: #0f766e;
+}
+
+.route-map-shell {
+  position: relative;
+  margin-top: 1rem;
+}
+
+.route-google-map,
+.route-map-empty-state {
+  min-height: 32rem;
+  border: 1px solid rgba(31, 41, 51, 0.08);
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+.route-map-empty-state {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at top, rgba(15, 118, 110, 0.2), transparent 32%),
+    linear-gradient(180deg, rgba(251, 248, 241, 0.94), rgba(235, 229, 216, 0.92));
+  text-align: center;
+}
+
+.route-map-empty-eyebrow,
+.route-selected-label,
+.route-modal-label,
+.route-tooltip-label {
+  color: var(--accent);
+  font-family: "Courier New", monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.route-tooltip-overlay {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  width: min(20rem, calc(100% - 2rem));
+  pointer-events: none;
+}
+
+.route-tooltip-card {
+  border: 1px solid rgba(31, 41, 51, 0.12);
+  border-radius: 1rem;
+  background: rgba(255, 250, 240, 0.96);
+  padding: 0.9rem 1rem;
+  box-shadow: 0 18px 32px rgba(31, 41, 51, 0.12);
+}
+
+.route-tooltip-card h3,
+.route-selected-summary h3 {
+  margin: 0.25rem 0 0;
+  font-size: 1.1rem;
+}
+
+.route-side-panel,
+.route-issues-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.route-support-card {
+  padding: 1.15rem;
+}
+
+.route-selected-summary dl {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1rem 0 0;
+}
+
+.route-selected-summary dt {
+  color: #6b7280;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.route-selected-summary dd {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+}
+
+.route-issue-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: rgba(21, 94, 117, 0.1);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.route-issue-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-issue-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.8rem;
+  border-top: 1px solid rgba(31, 41, 51, 0.08);
+  padding-top: 0.8rem;
+}
+
+.route-issue-label {
+  display: inline-flex;
+  align-self: start;
+  border-radius: 999px;
+  background: rgba(194, 65, 12, 0.12);
+  color: #9a3412;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.route-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(31, 41, 51, 0.45);
+  backdrop-filter: blur(6px);
+  z-index: 40;
+}
+
+.route-modal-card {
+  position: relative;
+  width: min(100%, 52rem);
+  max-height: 85vh;
+  overflow: auto;
+  border-radius: 1.5rem;
+  background: #fffaf0;
+  padding: 1.5rem;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.26);
+}
+
+.route-modal-close,
+.route-modal-ok {
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.route-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: rgba(31, 41, 51, 0.08);
+}
+
+.route-modal-address {
+  margin: 0.5rem 0 0;
+  color: #475569;
+}
+
+.route-modal-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.route-modal-row {
+  display: grid;
+  gap: 0.2rem;
+  border-top: 1px solid rgba(31, 41, 51, 0.08);
+  padding-top: 0.75rem;
+}
+
+.route-modal-row dt {
+  color: #6b7280;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.route-modal-row dd {
+  margin: 0;
+}
+
+.route-modal-actions {
+  display: flex;
+  justify-content: end;
+  margin-top: 1.25rem;
+}
+
+.route-modal-ok {
+  background: var(--accent);
+  color: white;
+  padding: 0.7rem 1.15rem;
+}
+
+@media (min-width: 900px) {
+  .route-hero-copy {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (max-width: 899px) {
+  .route-page {
+    padding: 1rem;
+  }
+
+  .route-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .route-google-map,
+  .route-map-empty-state {
+    min-height: 24rem;
+  }
+
+  .route-panel-header,
+  .route-issue-header {
+    flex-direction: column;
+  }
+
+  .route-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
