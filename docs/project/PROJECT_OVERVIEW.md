@@ -28,6 +28,13 @@ The initial goal is to support practical, real-world workflows with minimal over
 - focused on speed, clarity, and usefulness
 - no authentication or multi-user requirements at this stage
 
+## Development Branch Baseline
+
+- `staging` is the active integration branch for this project
+- new development work should branch from `staging`
+- `main` should not be treated as the source branch for active development unless project docs explicitly change
+- if branch setup and repo reality diverge, follow the documented project baseline and update the docs in the same change set when needed
+
 ## Core Capabilities (Initial Direction)
 
 The application will likely support:
