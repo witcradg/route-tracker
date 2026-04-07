@@ -159,7 +159,9 @@ Rationale:
 
 Current repo note:
 
-- `main` currently has no checked-in test files, so validation is centered on lint and build until tests are reintroduced.
+- `staging` is the active integration branch for this project, and new development work should branch from `staging` unless the project docs explicitly change.
+- the current `main` branch should not be treated as the active source branch for development.
+- the branch currently named `main` has no checked-in test files, so validation there is centered on lint and build until tests are reintroduced.
 - `next-env.d.ts` is treated as generated Next.js metadata in this repo and is intentionally not tracked, which avoids meaningless merge conflicts from Zenflow-created branches while still allowing local dev and Vercel builds to regenerate it.
 
 ---
