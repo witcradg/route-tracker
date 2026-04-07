@@ -10,7 +10,6 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "probe:spreadsheet-url": "node scripts/probe-spreadsheet-url.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
