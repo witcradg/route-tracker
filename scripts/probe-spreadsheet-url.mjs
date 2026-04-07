@@ -1,5 +1,60 @@
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
 const PREVIEW_LIMIT = 500;
 const CSV_PREVIEW_ROWS = 5;
+const ENV_FILE = ".env.local";
+const REQUIRED_FLAG = "ENABLE_SPREADSHEET_URL_PROBE";
+const REQUIRED_URL = "SPREADSHEET_PROBE_URL";
+
+function parseEnvFile(fileContent) {
+  const entries = {};
+
+  for (const rawLine of fileContent.split(/\r?\n/)) {
+    const line = rawLine.trim();
+
+    if (!line || line.startsWith("#")) {
+      continue;
+    }
+
+    const separatorIndex = line.indexOf("=");
+    if (separatorIndex === -1) {
+      continue;
+    }
+
+    const key = line.slice(0, separatorIndex).trim();
+    let value = line.slice(separatorIndex + 1).trim();
+
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+
+    entries[key] = value;
+  }
+
+  return entries;
+}
+
+function loadProbeEnv() {
+  const envPath = path.resolve(process.cwd(), ENV_FILE);
+
+  if (!existsSync(envPath)) {
+    return {
+      envPath,
+      values: {},
+      exists: false,
+    };
+  }
+
+  return {
+    envPath,
+    values: parseEnvFile(readFileSync(envPath, "utf8")),
+    exists: true,
+  };
+}
 
 function summarizeHeaders(headers) {
   const summary = {};
@@ -89,9 +144,27 @@ function summarizeDelimited(text, delimiter) {
   };
 }
 
+function discoverHtmlExports(text) {
+  const exportLinks = [...text.matchAll(/https:\/\/docs\.google\.com\/[^\s"'<>]*export[^\s"'<>]*/gi)]
+    .map((match) => match[0])
+    .slice(0, 5);
+
+  const downloadLinks = [
+    ...text.matchAll(/https:\/\/docs\.google\.com\/[^\s"'<>]*(?:download|gviz)[^\s"'<>]*/gi),
+  ]
+    .map((match) => match[0])
+    .slice(0, 5);
+
+  return {
+    exportLinks,
+    downloadLinks,
+  };
+}
+
 function summarizeHtml(text) {
   const titleMatch = text.match(/<title[^>]*>(.*?)<\/title>/is);
   const firstFormMatch = text.match(/<form\b[^>]*action="([^"]*)"/i);
+  const exportHints = discoverHtmlExports(text);
 
   return {
     kind: "html",
@@ -99,6 +172,10 @@ function summarizeHtml(text) {
     containsGoogleSignIn: /accounts\.google\.com|ServiceLogin/i.test(text),
     containsSpreadsheetUi: /docs\.google\.com\/spreadsheets/i.test(text),
     firstFormAction: firstFormMatch ? firstFormMatch[1] : null,
+    exportLinkCount: exportHints.exportLinks.length,
+    downloadLinkCount: exportHints.downloadLinks.length,
+    sampleExportLinks: exportHints.exportLinks,
+    sampleDownloadLinks: exportHints.downloadLinks,
   };
 }
 
@@ -162,6 +239,7 @@ function assessViability(requestedUrl, response, structure) {
     return {
       usable: false,
       viableForIntegration: false,
+      brittleness: "high",
       reason: "Request did not return a successful HTTP response.",
     };
   }
@@ -170,6 +248,7 @@ function assessViability(requestedUrl, response, structure) {
     return {
       usable: true,
       viableForIntegration: true,
+      brittleness: "low",
       reason: `Response is directly parseable as ${structure.kind}.`,
     };
   }
@@ -178,10 +257,11 @@ function assessViability(requestedUrl, response, structure) {
     return {
       usable: false,
       viableForIntegration: false,
+      brittleness: "high",
       reason:
         "The spreadsheet edit URL returns the Google Sheets HTML interface, not structured sheet data.",
       nextStep:
-        "Use a dedicated export/download URL or the Google Sheets API for server-side integration.",
+        "If a direct export URL exists, probe that separately; otherwise the non-API approach looks brittle compared with the current Sheets API path.",
     };
   }
 
@@ -189,6 +269,7 @@ function assessViability(requestedUrl, response, structure) {
     return {
       usable: false,
       viableForIntegration: false,
+      brittleness: "high",
       reason: "Response is HTML rather than structured data.",
     };
   }
@@ -196,16 +277,44 @@ function assessViability(requestedUrl, response, structure) {
   return {
     usable: false,
     viableForIntegration: false,
+    brittleness: "medium",
     reason: `Response format (${structure.kind}) is not directly parseable for spreadsheet ingestion.`,
   };
 }
 
+function fail(message, details) {
+  console.error(message);
+  if (details) {
+    console.error(JSON.stringify(details, null, 2));
+  }
+  process.exitCode = 1;
+}
+
 async function main() {
-  const spreadsheetUrl = process.env.SPREADSHEET_URL;
+  const probeEnv = loadProbeEnv();
+
+  if (!probeEnv.exists) {
+    fail(`Missing ${ENV_FILE}.`, {
+      expectedKeys: [REQUIRED_FLAG, REQUIRED_URL],
+      envPath: probeEnv.envPath,
+    });
+    return;
+  }
+
+  if (probeEnv.values[REQUIRED_FLAG] !== "true") {
+    fail("Spreadsheet URL probe is disabled.", {
+      requiredFlag: `${REQUIRED_FLAG}=true`,
+      envPath: probeEnv.envPath,
+    });
+    return;
+  }
+
+  const spreadsheetUrl = probeEnv.values[REQUIRED_URL];
 
   if (!spreadsheetUrl) {
-    console.error("Missing SPREADSHEET_URL environment variable.");
-    process.exitCode = 1;
+    fail(`Missing ${REQUIRED_URL} in ${ENV_FILE}.`, {
+      envPath: probeEnv.envPath,
+    });
     return;
   }
 
@@ -213,7 +322,9 @@ async function main() {
   console.log(
     JSON.stringify(
       {
-        url: spreadsheetUrl,
+        envFile: probeEnv.envPath,
+        enabled: true,
+        urlPreview: spreadsheetUrl.slice(0, 120),
       },
       null,
       2,
