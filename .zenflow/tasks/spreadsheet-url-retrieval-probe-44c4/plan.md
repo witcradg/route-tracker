@@ -18,7 +18,10 @@ Do not make assumptions on important decisions — get clarification first.
 
 ## Workflow Steps
 
-### [ ] Step: Implementation
+### [x] Step: Implementation
+<!-- chat-id: efdad549-5c74-4886-b2bf-ef829d0d0c68 -->
+
+Add a minimal server-side probe script that reads a spreadsheet URL from an environment variable and fetches it without touching application runtime code. The probe should log status, headers, a bounded preview of the response body, and a basic inferred structure for JSON, CSV/TSV, or HTML so we can determine whether the URL is directly usable for integration.
 
 **Debug requests, questions, and investigations:** answer or investigate first. Do not create a plan upfront — the user needs an answer, not a plan. A plan may become relevant later once the investigation reveals what needs to change.
 
