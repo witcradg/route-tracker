@@ -11,8 +11,7 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "setup:hooks": "git config core.hooksPath .githooks"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "next": "^16.2.2",
