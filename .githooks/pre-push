@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+echo "🔍 Running pre-push check (Route Tracker)..."
+
+# Conditions that allow push
+if [ -f "docs/github-actions-plan.md" ] || \
+   [ -f ".github/workflows/pr-verification.yml" ] || \
+   [ -f ".repo-ready-for-github" ]; then
+  echo "✅ Repo ready for GitHub push."
+  exit 0
+fi
+
+echo ""
+echo "🚫 Push blocked: GitHub Actions plan not found."
+echo ""
+echo "Before publishing this repo, create one of:"
+echo "  - docs/github-actions-plan.md"
+echo "  - .github/workflows/pr-verification.yml"
+echo "  - .repo-ready-for-github (override)"
+echo ""
+echo "This is a one-time guard to prevent publishing without CI/guardrails."
+echo ""
+echo "To bypass (not recommended): git push --no-verify"
+echo ""
+
+exit 1
