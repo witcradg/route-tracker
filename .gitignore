@@ -30,3 +30,6 @@ Thumbs.db
 
 # --- Optional: local scripts (if not part of repo) ---
 bootstrap-starter.sh
+
+# --- Tooling workspaces ---
+.quality-gate/
